@@ -89,4 +89,70 @@ public class SiebDesEratosthenes
     }   
 }
 
-´´´´
+
+
+
+
+
+
+
+            Alte Schleife aus dem Java Code 1:1 übersetzt 
+
+; ==============================================================================
+; Main Assembly File for PrimzahlSiebASM
+; ==============================================================================
+
+    ; 2. Initialisierungsschleife: for (zahl = 2; zahl <= 1000; zahl++) Sieb[zahl] = 1
+for_init_01
+            LDR     R0, =Sieb               ; Basisadresse Sieb-Byte-Feld laden
+            MOV     R1, #2                  ; R1 = zahl = 2 (Startwert)
+            LDR     R2, =1000               ; R2 = obergrenze = 1000
+            MOV     R3, #1                  ; R3 = 1 (true)
+
+until_init_01
+            CMP     R1, R2                  ; Vergleiche zahl (R1) mit obergrenze (R2)
+            BHI     enddo_init_01           ; Unsigned: Wenn zahl > 1000 , Schleife beenden!
+
+do_init_01
+            STRB    R3, [R0, R1]            ; Sieb[zahl] = 1 (Byte schreiben)
+
+step_init_01
+            ADD     R1, R1, #1              ; zahl++
+            B       until_init_01           ; Zurück zum Schleifenanfang
+
+enddo_init_01
+
+; ==============================================================================
+; DATENSEGMENT (RAM)
+; ==============================================================================
+
+    AREA MYDATA, DATA                       ; Definiert einen neuen Datenbereich (RAM) namens MYDATA
+    ALIGN                                   ; Richtet die Daten auf 4-Byte-Grenze aus (für schnelleren Zugriff)
+
+Sieb               FILL 1001, 0, 1          ; Byte-Feld für das Sieb (1001 Bytes, Wert 0)
+
+
+
+
+
+
+
+
+
+
+Änderung von Copilot
+
+; Alle Werte von 2 bis 1000 zunächst als mögliche Primzahlen markieren
+init_sieb
+            MOV     R1, #2
+            LDR     R2, =1000
+            MOV     R3, #1
+
+init_sieb_loop
+            CMP     R1, R2
+            BHI     init_sieb_done
+            STRB    R3, [R0, R1]
+            ADD     R1, R1, #1
+            B       init_sieb_loop
+
+init_sieb_done
